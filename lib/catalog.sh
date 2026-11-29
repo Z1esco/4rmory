@@ -75,11 +75,14 @@ ar_print_rows() {
 
 # Rows as a numbered grid of names, 5 per column; a coloured dot shows the kind.
 ar_grid_rows() {
-  local id cat kind name desc url items=()
-  while IFS=$'\t' read -r id cat kind name desc url; do
-    name="$(ar_cap "$name")"; [ ${#name} -gt 26 ] && name="${name:0:25}…"
-    items+=("$(ar_kind_color "$kind")●$C_RESET $name")
-  done
+  local id cat kind name desc url short items=() sep=$'\x1f'
+  # Join each row with its one-line summary from catalog/short.tsv (7th column).
+  while IFS=$'\t' read -r id cat kind name desc url short; do
+    name="$(ar_cap "$name")"; [ ${#name} -gt 30 ] && name="${name:0:29}…"
+    [ -n "$short" ] || short="$(ar_short_from_desc "$desc")"
+    items+=("$(ar_kind_color "$kind")●$C_RESET $name$sep  $short")
+  done < <(awk -F'\t' -v OFS='\t' 'FILENAME != "-" { if ($0 !~ /^#/) s[$1]=$2; next } { print $0, (($1 in s) ? s[$1] : "") }' \
+             "$( [ -r "$AR_SHORT" ] && printf '%s' "$AR_SHORT" || printf /dev/null )" -)
   [ ${#items[@]} -gt 0 ] && ar_grid "${items[@]}"
   printf '\n'
   ar_center "$C_GREEN●$C_RESET Skill   $C_BLUE●$C_RESET Tool   $C_YELLOW●$C_RESET Collection   $C_MAG●$C_RESET MCP"
@@ -245,6 +248,15 @@ ar_export_md() {
 }
 
 # Pickers that show capitalised labels but return the lowercase key.
+# A one-line summary for entries without one in short.tsv (e.g. your own): the description's
+# first phrase, cut to 34 characters.
+ar_short_from_desc() {
+  local s="$1"
+  s="${s%%. *}"; s="${s%%: *}"; s="${s%%, *}"; s="${s%.}"
+  [ ${#s} -gt 34 ] && s="${s:0:33}…"
+  printf '%s' "$s"
+}
+
 ar_pick_category() {
   local items=() c sel
   # Browsing hides empty categories; adding an entry (AR_ALL_CATS=1) offers every one.
@@ -254,7 +266,7 @@ ar_pick_category() {
     [ "$count" -eq 0 ] && [ -z "${AR_ALL_CATS:-}" ] && continue
     items+=("$(ar_cap "$c") $C_GREY$count$C_RESET")
   done
-  sel="$(ar_choose "Category" "${items[@]}")" || return 1
+  sel="$(ar_choose "Category" "${items[@]}")" || return $?
   printf '%s' "${sel%% *}" | tr A-Z a-z
 }
 ar_pick_kind() {

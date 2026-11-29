@@ -241,10 +241,12 @@ ar_setup() {
   ar_info "scanning each one for malware first."
   echo
   local agent; agent="$(ar_pick_agent)" || { ar_info "Cancelled."; return 0; }
-  local cats=() c picked
+  local cats=() c picked rc
   ar_info "Now pick the areas you work in, one at a time. Press Enter when you are done."
   while :; do
-    picked="$(AR_BACK_LABEL=Done ar_pick_category)" || break
+    picked="$(AR_BACK_LABEL=Done ar_pick_category)"; rc=$?
+    [ "$rc" -eq 10 ] && return 0   # 0 = back to the main menu
+    [ "$rc" -eq 0 ] || break
     cats+=("$picked")
     ar_ok "Added $(ar_cap "$picked")"
   done

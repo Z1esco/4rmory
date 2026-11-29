@@ -63,9 +63,12 @@ Run `4rmory` with no arguments any time for a simple menu:
   Type a number and press Enter · Type Exit anytime to leave
 ```
 
-Type a number and press Enter. Empty Enter never kicks you out; `0` or `Exit` (at any prompt) leaves.
+Type a number and press Enter. **Enter on its own goes back one step** (an item → its list → the
+categories → the main menu). **`0` jumps straight to the main menu** from anywhere; on the main menu
+`0` or `Exit` (at any prompt) leaves.
 
-In any list (a category or search results), items are numbered in columns of five:
+In any list (a category or search results), items are numbered in columns of five, each with a
+one-line summary under its name so you can scan without opening anything:
 
 - type a **number** to see that skill: its card, then **Show Details** (summary, sections, pictures and
   video links from its project page) or **Open On GitHub**;

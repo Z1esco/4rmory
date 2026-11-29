@@ -1,6 +1,15 @@
 # ui.sh - banner, messages, prompts and layout.
 
-ar_cols() { local c; c="$(tput cols 2>/dev/null)"; [ -n "$c" ] && [ "$c" -gt 20 ] 2>/dev/null || c=80; printf '%s' "$c"; }
+# Terminal width. Ask the terminal itself (/dev/tty), so it is right even inside pipes and $(...),
+# then fall back to tput, $COLUMNS, and finally 80.
+ar_cols() {
+  local c=""
+  c="$( { stty size </dev/tty; } 2>/dev/null | cut -d' ' -f2)"
+  [ -n "$c" ] && [ "$c" -gt 20 ] 2>/dev/null || c="$(tput cols 2>/dev/null)"
+  [ -n "$c" ] && [ "$c" -gt 20 ] 2>/dev/null || c="${COLUMNS:-}"
+  [ -n "$c" ] && [ "$c" -gt 20 ] 2>/dev/null || c=80
+  printf '%s' "$c"
+}
 
 # Capitalise the first letter: "design" -> "Design".
 ar_cap() { local f="${1:0:1}"; printf '%s%s' "$(printf '%s' "$f" | tr 'a-z' 'A-Z')" "${1:1}"; }
@@ -64,31 +73,46 @@ ar_hint()  { printf '%s%s  %s%s\n' "$AR_M" "$C_GREY" "$*" "$C_RESET"; }
 ar_center() { local w p; w="$(ar_vlen "$1")"; p=$(( ($(ar_cols) - w) / 2 )); [ "$p" -lt 2 ] && p=2; printf '%*s%s\n' "$p" '' "$1"; }
 
 # ar_grid item... : numbered items in columns of 5. Items fill down a column, then the next column
-# starts beside it. Columns that do not fit the window continue in another centred block below.
-# A blank line between rows keeps the round badges apart. Prints to stderr when AR_GRID_FD=2.
+# starts beside it. Columns that do not fit the window continue in another aligned block below.
+# An item may carry a short second line after a \x1f separator ("Name\x1fwhat it does"), shown dimmed
+# under the name. A blank line between rows keeps the round badges apart. AR_GRID_FD=2 prints to stderr.
 ar_grid() {
-  local n=$# rows=5 max=0 w item cw ncols per b bc bw pad r c idx num pw line out=""
-  local items=("$@") vl=()
-  for item in "${items[@]}"; do w="$(ar_vlen "$item")"; vl+=("$w"); [ "$w" -gt "$max" ] && max=$w; done
+  local n=$# rows=5 max=0 w item cw ncols per b bc bw pad r c idx num pw line line2 out="" sep=$'\x1f' gap hasub=""
+  local labels=() subs=() vl=() vs=()
+  for item in "$@"; do
+    labels+=("${item%%"$sep"*}")
+    if [ "$item" != "${item%%"$sep"*}" ]; then subs+=("${item#*"$sep"}"); hasub=1; else subs+=(""); fi
+  done
+  for ((idx = 0; idx < n; idx++)); do
+    w="$(ar_vlen "${labels[$idx]}")"; vl+=("$w"); [ "$w" -gt "$max" ] && max=$w
+    w=0; [ -n "${subs[$idx]}" ] && w="$(ar_vlen "${subs[$idx]}")"; vs+=("$w"); [ "$w" -gt "$max" ] && max=$w
+  done
   pw=4; [ "$n" -ge 100 ] && pw=5
   cw=$((pw + 2 + max + 4))
   ncols=$(( (n + rows - 1) / rows ))
-  per=$(( ($(ar_cols) - 4 + 4) / cw )); [ "$per" -lt 1 ] && per=1; [ "$per" -gt "$ncols" ] && per=$ncols
+  per=$(( $(ar_cols) / cw )); [ "$per" -lt 1 ] && per=1; [ "$per" -gt "$ncols" ] && per=$ncols
   for ((b = 0; b < ncols; b += per)); do
     bc=$(( ncols - b < per ? ncols - b : per ))
     # Every block starts where the first (widest) one does, so the columns line up.
     if [ "$b" -eq 0 ]; then bw=$(( bc * cw - 4 )); pad=$(( ($(ar_cols) - bw) / 2 )); [ "$pad" -lt 2 ] && pad=2; fi
     [ "$b" -gt 0 ] && out="$out"$'\n'
     for ((r = 0; r < rows; r++)); do
-      line=""
+      line=""; line2=""
       for ((c = b; c < b + bc; c++)); do
         idx=$(( c * rows + r )); [ "$idx" -lt "$n" ] || continue
         num=$((idx + 1))
         # ar_pill is 4 wide for 1-2 digits, 5 for 3 digits; pad to the widest badge, then a 2-space gap.
-        line="$line$(ar_pill "$num")$(printf '%*s' $(( pw - (${#num} == 3 ? 5 : 4) + 2 )) '')${items[$idx]}"
-        [ "$c" -lt $((b + bc - 1)) ] && line="$line$(printf '%*s' $(( max - vl[idx] + 4 )) '')"
+        gap="$(printf '%*s' $(( pw - (${#num} == 3 ? 5 : 4) + 2 )) '')"
+        line="$line$(ar_pill "$num")$gap${labels[$idx]}"
+        line2="$line2$(printf '%*s' $((pw + 2)) '')$C_DIM${subs[$idx]}$C_RESET"
+        if [ "$c" -lt $((b + bc - 1)) ]; then
+          line="$line$(printf '%*s' $(( max - vl[idx] + 4 )) '')"
+          line2="$line2$(printf '%*s' $(( max - vs[idx] + 4 )) '')"
+        fi
       done
-      [ -n "$line" ] && out="$out"$'\n'"$(printf '%*s' "$pad" '')$line"$'\n'
+      [ -n "$line" ] || continue
+      out="$out"$'\n'"$(printf '%*s' "$pad" '')$line"$'\n'
+      [ -n "$hasub" ] && out="$out$(printf '%*s' "$pad" '')$line2"$'\n'
     done
   done
   if [ "${AR_GRID_FD:-1}" = 2 ]; then printf '%s' "$out" >&2; else printf '%s' "$out"; fi
@@ -154,7 +178,7 @@ ar_confirm() {
 }
 
 # ar_choose "Prompt" item... -> echoes the chosen item.
-# Blank input means "go back" (returns 1). Invalid input asks again.
+# Enter goes back one step (returns 1); 0 goes to the main menu (returns 10). Invalid input asks again.
 ar_choose() {
   local prompt="$1"; shift
   if ar_have fzf && [ -t 0 ] && [ -z "${AR_NO_FZF:-}" ]; then
@@ -164,8 +188,9 @@ ar_choose() {
   local n
   AR_GRID_FD=2 ar_grid "$@"
   while :; do
-    n="$(ar_ask "$prompt ${C_GREY}(1-$#, Enter = ${AR_BACK_LABEL:-Back})${C_RESET}")"
+    n="$(ar_ask "$prompt ${C_GREY}(1-$#, Enter = ${AR_BACK_LABEL:-Back}, 0 = Main menu)${C_RESET}")"
     [ -z "$n" ] && return 1
+    [ "$n" = 0 ] && return 10
     case "$n" in *[!0-9]*) ar_warn "Type a number from 1 to $#." ; continue ;; esac
     if [ "$n" -ge 1 ] && [ "$n" -le $# ]; then eval "printf '%s\n' \"\${$n}\""; return 0; fi
     ar_warn "Type a number from 1 to $#."

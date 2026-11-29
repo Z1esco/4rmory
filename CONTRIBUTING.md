@@ -5,6 +5,8 @@
 1. Add it: `4rmory add` (or edit `catalog/armory.tsv`, tab-separated:
    `id · category · kind · name · description · url`). `add` scans the repository before saving it.
 2. Describe it in **one plain sentence** about what it helps with. Start with a capital letter. No hype.
+   Add a short summary (under 34 characters) to `catalog/short.tsv`: `id<TAB>summary`. It is shown
+   under the name in lists.
 3. Check your rows before pushing: `./4rmory audit --changed origin/main`.
 4. Regenerate the readable list: `./4rmory export > CATALOG.md`.
 5. Open a pull request. The **Scan new catalog entries** check scans every row you added or changed with

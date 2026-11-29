@@ -2,6 +2,7 @@
 
 AR_VERSION="1.1.0"
 AR_CATALOG="${ARMORY_CATALOG:-$AR_HOME/catalog/armory.tsv}"
+AR_SHORT="$AR_HOME/catalog/short.tsv"   # id -> one-line summary shown in lists
 AR_DATA="${ARMORY_DATA:-${XDG_DATA_HOME:-$HOME/.local/share}/4rmory}"
 AR_REPOS="$AR_DATA/repos"
 AR_INSTALLED="$AR_DATA/installed.tsv"

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Summaries in lists:** every item in a category or search list shows a short one-line summary
+  under its name (`catalog/short.tsv`; your own entries get one from their description).
+- **Back goes back one step:** Enter returns to the previous screen (item → list → categories →
+  main menu); `0` jumps to the main menu. After opening or installing, you return to the same list.
+- **Fixed:** lists drawn through a pipe used 80 columns whatever the window size; the width now
+  comes from the terminal itself.
 - **Re-sorted 15 entries** into better categories (e.g. analytics tools to Product, Humanizer to Editing,
   agent frameworks to Automation, Karpathy Guidelines to Engineering). Browsing hides empty categories.
 - **Added 7:** Ponytail, Claude Code Setup (Anthropic), Elephant Goldfish Model (Google), Playwright MCP

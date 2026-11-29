@@ -84,60 +84,68 @@ ar_maintainer() {
 }
 
 # Show rows with numbers, let the user open one, then offer actions.
-# A numbered list of entries. Type a number to open one, A to install every skill in the list,
-# or a range like 1-3,5 to install several at once.
+# A numbered list of entries with a one-line summary each. Type a number to open one, A to install
+# every skill in the list, or a range like 1-3,5 to install several. Enter goes back one step
+# (returns 1); 0 goes to the main menu (returns 10). After opening or installing, the list is shown again.
 ar_pick_and_open() {
-  local rows="$1" n sel id picks skills
-  [ -n "$rows" ] || { ar_warn "Nothing found. Try fewer or different words."; return 0; }
-  printf '%s\n' "$rows" | ar_grid_rows
+  local rows="$1" title="${2:-}" n sel id picks skills rc
+  [ -n "$rows" ] || { ar_warn "Nothing found. Try fewer or different words."; return 1; }
   n="$(printf '%s\n' "$rows" | wc -l | tr -d ' ')"
   skills="$(printf '%s\n' "$rows" | awk -F'\t' '$3=="skill"' | wc -l | tr -d ' ')"
-  ar_center "${C_GREY}Number = see one · ${C_RESET}${C_BOLD}A${C_RESET}${C_GREY} = install all $skills skills · ${C_RESET}${C_BOLD}1-3,5${C_RESET}${C_GREY} = install a range${C_RESET}"
   while :; do
-    sel="$(ar_ask "Your choice ${C_GREY}(1-$n, A, range, Enter = Back)${C_RESET}")"
-    sel="${sel// /}"
-    [ -z "$sel" ] && return 0
-    case "$sel" in
-      [Aa]|[Aa][Ll][Ll])
-        [ "$skills" -gt 0 ] || { ar_warn "No agent skills in this list (only tools or collections). Open one to see it."; continue; }
-        # shellcheck disable=SC2046
-        ar_install_many $(printf '%s\n' "$rows" | awk -F'\t' '$3=="skill" {print $1}')
-        return 0 ;;
-      *[!0-9]*)
-        picks="$(ar_parse_picks "$sel" "$n")" || { ar_warn "Type a number, A, or a range like 1-3,5 (from 1 to $n)."; continue; }
-        # shellcheck disable=SC2046
-        ar_install_many $(printf '%s\n' "$picks" | while IFS= read -r i; do printf '%s\n' "$rows" | sed -n "${i}p" | cut -f1; done)
-        return 0 ;;
-    esac
-    [ "$sel" -ge 1 ] && [ "$sel" -le "$n" ] || { ar_warn "Type a number from 1 to $n."; continue; }
-    id="$(printf '%s\n' "$rows" | sed -n "${sel}p" | cut -f1)"
-    ar_open_entry "$id"
-    return 0
+    [ -n "$title" ] && ar_title "$title"
+    printf '%s\n' "$rows" | ar_grid_rows
+    ar_center "${C_GREY}Number = see one · ${C_RESET}${C_BOLD}A${C_RESET}${C_GREY} = install all $skills skills · ${C_RESET}${C_BOLD}1-3,5${C_RESET}${C_GREY} = install a range${C_RESET}"
+    while :; do
+      sel="$(ar_ask "Your choice ${C_GREY}(1-$n, A, range · Enter = Back · 0 = Main menu)${C_RESET}")"
+      sel="${sel// /}"
+      [ -z "$sel" ] && return 1
+      [ "$sel" = 0 ] && return 10
+      case "$sel" in
+        [Aa]|[Aa][Ll][Ll])
+          [ "$skills" -gt 0 ] || { ar_warn "No agent skills in this list (only tools or collections). Open one to see it."; continue; }
+          # shellcheck disable=SC2046
+          ar_install_many $(printf '%s\n' "$rows" | awk -F'\t' '$3=="skill" {print $1}')
+          break ;;
+        *[!0-9]*)
+          picks="$(ar_parse_picks "$sel" "$n")" || { ar_warn "Type a number, A, or a range like 1-3,5 (from 1 to $n)."; continue; }
+          # shellcheck disable=SC2046
+          ar_install_many $(printf '%s\n' "$picks" | while IFS= read -r i; do printf '%s\n' "$rows" | sed -n "${i}p" | cut -f1; done)
+          break ;;
+      esac
+      [ "$sel" -ge 1 ] && [ "$sel" -le "$n" ] || { ar_warn "Type a number from 1 to $n."; continue; }
+      id="$(printf '%s\n' "$rows" | sed -n "${sel}p" | cut -f1)"
+      ar_open_entry "$id"; rc=$?
+      [ "$rc" -eq 10 ] && return 10
+      [ "$rc" -eq 2 ] && return 1   # the entry was removed: the list is out of date
+      break
+    done
   done
 }
 
+# One entry: its card, then actions. After an action the card is shown again, so you can keep going.
+# Enter goes back to the list (returns 1); 0 goes to the main menu (returns 10); 2 = it was removed.
 ar_open_entry() {
-  local id="$1" act
-  ar_info_card "$id"
+  local id="$1" act rc
   while :; do
+    ar_info_card "$id"
     if ar_is_installed "$id"; then
-      act="$(ar_choose "What next" "Show Details" "Open On GitHub" "Scan it again" "Uninstall" "Edit")" || return 0
+      act="$(ar_choose "What next" "Show Details" "Open On GitHub" "Scan it again" "Uninstall" "Edit")"; rc=$?
     else
-      act="$(ar_choose "What next" "Show Details" "Open On GitHub" "Install" "Scan it first" "Edit" "Remove")" || return 0
+      act="$(ar_choose "What next" "Show Details" "Open On GitHub" "Install" "Scan it first" "Edit" "Remove")"; rc=$?
     fi
+    [ "$rc" -eq 10 ] && return 10
+    [ "$rc" -eq 0 ] || return 1
     case "$act" in
-      "Show Details") ar_details "$id"; continue ;;
-      "Open On GitHub") ar_open_url "$(ar_field "$id" 6)"; continue ;;
+      "Show Details") ar_details "$id" ;;
+      "Open On GitHub") ar_open_url "$(ar_field "$id" 6)" ;;
+      Install) (ar_install "$id") ;;
+      "Scan it first"|"Scan it again") (ar_audit "$id") ;;
+      Uninstall) (ar_uninstall "$id") ;;
+      Edit) (ar_edit "$id") ;;
+      Remove) (ar_remove "$id"); return 2 ;;
     esac
-    break
   done
-  case "$act" in
-    Install) (ar_install "$id") ;;
-    "Scan it first"|"Scan it again") (ar_audit "$id") ;;
-    Uninstall) (ar_uninstall "$id") ;;
-    Edit) (ar_edit "$id") ;;
-    Remove) (ar_remove "$id") ;;
-  esac
 }
 
 # The menu is drawn as one block, centred under the banner. AR_MENU_W is the block's visible width:
@@ -192,14 +200,20 @@ ar_menu() {
     IFS= read -r choice || { echo; return 0; }
     case "$choice" in
       "") draw=""; continue ;;
-      1) q="$(ar_ask "Search for")"; [ -n "$q" ] && ar_pick_and_open "$(ar_filter "$q" "" "")" ;;
-      2) q="$(ar_pick_category)" && { ar_title "$(ar_cap "$q") · $(ar_cat_label "$q")"; ar_pick_and_open "$(ar_filter "" "$q" "")"; } ;;
+      # Each section loops: Enter goes back one step, 0 goes straight to this menu.
+      1) while q="$(ar_ask "Search for ${C_GREY}(words · Enter = Back)${C_RESET}")"; [ -n "$q" ] && [ "$q" != 0 ]; do
+           ar_pick_and_open "$(ar_filter "$q" "" "")" "Results For: $q"; [ $? -eq 10 ] && break
+         done ;;
+      2) while q="$(ar_pick_category)"; do
+           ar_pick_and_open "$(ar_filter "" "$q" "")" "$(ar_cap "$q") · $(ar_cat_label "$q")"; [ $? -eq 10 ] && break
+         done ;;
       3) (ar_setup) ;;
       4) ar_installed ;;
       5) (ar_update); pending=0 ;;
       6) ar_title "Add A Skill Or Tool"; (ar_add) ;;
-      7) q="$(ar_ask "Name or id of the entry")"
-         [ -n "$q" ] && ar_pick_and_open "$(ar_filter "$q" "" "")" ;;
+      7) while q="$(ar_ask "Name or id of the entry ${C_GREY}(Enter = Back)${C_RESET}")"; [ -n "$q" ] && [ "$q" != 0 ]; do
+           ar_pick_and_open "$(ar_filter "$q" "" "")" "Edit Or Remove: $q"; [ $? -eq 10 ] && break
+         done ;;
       8) q="$(ar_ask "Id or folder to scan")"; [ -n "$q" ] && (ar_audit "$q") ;;
       9) ar_doctor ;;
       10) ar_help ;;

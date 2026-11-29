@@ -1,0 +1,226 @@
+# id	short (one line shown under the name in lists; keep it under 34 characters)
+audacity	Record and edit audio
+audiocraft	AI makes music and sound effects
+clearervoice-studio	Clean up noisy speech recordings
+demucs	Split songs into vocals and drums
+faster-whisper	Fast speech-to-text
+fish-speech	Text to speech, clone a voice
+piper	Read text aloud, offline
+whisper	Turn speech into text
+activepieces	No-code app automation
+autogen	Teams of AI agents (developers)
+browser-use	AI that uses a web browser
+composio	Connect AI to 100s of apps
+kestra	Schedule and run automated jobs
+model-context-protocol	Standard way to plug tools into AI
+n8n	Visual workflow automation
+pipedream	Connect apps and APIs fast
+prefect	Run data pipelines (developers)
+trigger-dev	Background jobs and AI agents
+claude-creator-skills	Skills for content creators
+corey-haines-marketing-skills	Big marketing skill pack
+dub	Short links with click stats
+firecrawl	Turn websites into text for AI
+formbricks	Surveys and customer feedback
+llamaindex	Let AI read your documents
+marketing-skills-collection	Marketing and growth skills
+nimblechapps-marketing-skills	15 checked marketing skills
+plausible	Private website visitor stats
+posthog	See how people use your app
+social-media-skills	106 social media skills
+umami	Private website analytics
+llama-cpp	Run AI models on any computer
+ollama	Chat with AI models offline
+open-webui	ChatGPT-style app for local AI
+pandas	Work with data tables in Python
+polars	Very fast data tables in Python
+pytorch	Build and train AI models
+scikit-learn	Machine learning in Python
+dembrandt	Copy a website's design style
+dembrandt-skills	Senior design know-how for AI
+embla-carousel	Image sliders for websites
+emilkowalski-skills	Animation and polish for UIs
+figma-plugin-samples	Example Figma plugins
+google-fonts	Every free Google font
+gsap	Smooth website animations
+impeccable	AI reviews and polishes design
+karpathy-guidelines	Rules that stop AI coding mistakes
+lottie-web	Play After Effects animations
+lucide	2,000+ free icons
+magic-ui	Animated website parts
+motion-primitives	Ready-made web animations
+react-bits	Eye-catching animated UI parts
+rive-runtime	Play interactive Rive animations
+shadcn-ui	Polished website building blocks
+storybook	Build and test UI pieces
+style-dictionary	Keep brand colours in sync
+taste-skill	Gives AI better visual taste
+tokens-studio	Design tokens in Figma
+ui-ux-pro-max	Pro design skills for AI
+unslop-writing-skills-collections	Make AI writing sound human
+docusaurus	Build a docs website
+markitdown	Turn PDFs and Office into text
+mkdocs-material	Good-looking docs from text files
+openpyxl	Create Excel files by code
+python-docx	Create Word files by code
+python-pptx	Create PowerPoint files by code
+quarto	Reports, slides and sites
+typst	Easier LaTeX for documents
+appwrite	Ready-made app back end
+biome	Tidy JavaScript code
+codegraph-rules-for-agents	Teach AI to use CodeGraph
+directus	Admin panel for any database
+drizzle-orm	Talk to databases in TypeScript
+fastapi	Build web APIs in Python
+github-cli	GitHub from the terminal
+graphiti	Memory that links facts for AI
+hasura	Instant API from a database
+langgraph	Build step-by-step AI agents
+mermaid	Diagrams from plain text
+microsoft-graphrag	AI answers over big document sets
+nestjs	Server back ends in TypeScript
+playwright	Automate and test browsers
+pocketbase	Whole back end in one file
+pre-commit	Check code before saving
+prisma	Easier, safer database access
+pyright	Find Python mistakes early
+release-please	Automatic release notes
+renovate	Keep libraries up to date
+ruff	Fast Python code checker
+sonarqube	Find bugs and security holes
+structurizr	Architecture diagrams from text
+supabase	Database, logins and storage
+anthropic-knowledge-work-plugins	Anthropic's office work plugins
+awesome-agent-skills	List of popular AI skills
+caveman	Shorter answers, saves usage
+codegraph	Map of how your code connects
+composio-awesome-claude-skills	Big directory of Claude skills
+everything-claude-code	Huge Claude Code toolkit
+github-spec-kit	Plan first, then let AI build
+graphify	Searchable map of a codebase
+humanizer	Make AI text sound human
+llmlingua	Shrink prompts, save cost
+matt-pocock-skills	Practical skills for clear plans
+planning-with-files	AI keeps its plan in files
+superpowers	Plan, build, test, review
+vercel-agent-skills	Vercel's web app skills
+awesome-novel-skills	List of novel-writing skills
+long-novel-workflow	Long novels, chapter by chapter
+story-skills	24 skills to write a whole story
+controlnet	Guide AI images with a sketch
+diffusers	Run image and video AI models
+fooocus	Simple AI image maker
+hugging-face-transformers	Run and train AI models
+invokeai	AI image studio for artists
+opencv	Computer vision toolkit
+real-esrgan	Sharpen and enlarge images
+rembg	Remove photo backgrounds
+segment-anything	Cut out any object in a photo
+awesome-agent-motion-skills	List of motion design skills
+babylon-js	3D games in the browser
+blender	Free pro 3D app
+comfyui	Visual AI image and video maker
+drei	Helpers for 3D web scenes
+gltf	Standard 3D model format
+godot	Free game engine
+huashu-art-motion	35 art styles brought to life
+manim	Maths explainer animations
+motionmaxxing	Pro-looking motion graphics
+motion-tools-and-skills	Launch films and explainers
+opengl-registry	OpenGL reference docs
+react-three-fiber	3D web scenes with React
+theatre-js	Animation timeline for the web
+three-js	3D graphics in the browser
+builder-io	Drag-and-drop page editor
+cal-com	Let people book meetings
+agent-reach	AI reads X, Reddit, YouTube
+autoresearch	AI runs ML experiments
+bbot	Map a domain's internet footprint
+langchain	Build AI apps (developers)
+letta	AI agents with long memory
+maigret	Find sites a username is on
+mem0	Long-term memory for AI apps
+osint-framework	Directory of public-info tools
+owasp-amass	Find a company's internet assets
+sherlock	Find accounts by username
+spiderfoot	Gather public info automatically
+theharvester	Find public emails and subdomains
+cisco-skill-scanner	Check skills for malware (Cisco)
+cloudflare-security-audit-skill	AI security review of your code
+ffuf	Find hidden website pages
+gitleaks	Find leaked passwords in code
+hayabusa	Hunt attacks in Windows logs
+httpx	Check which websites are up
+katana	List every page on a website
+mitre-att-ck	Encyclopedia of attack methods
+nuclei	Scan for known weak spots
+owasp-asvs	Web app security checklist
+owasp-cheat-sheet-series	Short secure-coding guides
+owasp-secure-agent-playbook	Security skills for AI agents
+owasp-zap	Test websites for security holes
+semgrep	Find bugs with simple rules
+sigma	Rules to spot attacks in logs
+skillspector	Check skills for malware (NVIDIA)
+snyk-agent-scan	Scan AI agents and skills
+sqlmap	Test sites for database holes
+subfinder	Find a domain's subdomains
+thehive	Handle security incidents
+trivy	Scan software for known problems
+velociraptor	Investigate many computers
+wazuh	Watch computers for threats
+awesome-social-media-skills	List of social media skills
+marketing-skill-by-marcos-modly	14 marketing skills
+marketing-skills-by-scayver	Market software with AI
+artcraft-skills	Drive ArtCraft creative apps
+concat	Free CapCut-style video editor
+ffmpeg	Convert and cut any video
+huashu-motion	Launch videos with music
+hyperframes	HeyGen's AI video editor
+motion-canvas	Explainer videos from code
+moviepy	Edit videos with Python
+openai-hyperframes-plugin	HyperFrames skills by OpenAI
+remotion	Videos made with React code
+remotion-skills	Teach AI to use Remotion
+take-one	Videos from a single line
+ai-memorycore	Lasting memory for your AI
+terminal-cli-craft	Build polished command-line tools
+yt-dlp	Download online videos
+claude-ffmpeg-skill	Ready-made FFmpeg recipes
+ghost-editor	Phone clips to finished reel
+claude-shorts	Long video into shorts
+awesome-claude-video-skills	List of video skills, graded
+threejs-skills	Up-to-date Three.js for AI
+iart-motion-skills	19 motion-graphics packs
+barty-motion-graphics	Animated B-roll and explainers
+onetake	One-take launch films
+gbro-collage-broll	Paper-collage B-roll clips
+kuron-security	Evidence-based security review
+paperclip	Run a team of AI agents
+artex	AI penetration testing
+pulupulu-motion	Motion films with narration
+dokploy	Host your own apps and sites
+meetily	Private meeting notes
+rea-video	Break down any video shot by shot
+motionclone	Copy motion between videos
+ffmpeg-skill	Local video editor for AI
+rust-anything	Rewrite an app in Rust safely
+claude-bughunter	Bug-bounty hacking toolkit
+rea	Take apart apps and programs
+kiri	Light Docker Desktop replacement
+lemo-opuscar	99 film styles for your AI
+cut-video	Remove ums and silences
+video-editor-skills	First cut in DaVinci Resolve
+video-use	Raw takes to finished video
+claude-code-video-toolkit	Brief in, video out
+openfilm	Describe a video, then edit it
+video-edit-skill	Phone clips to Instagram reel
+makemyclip-editor	Cut silence, add captions
+manim-skill	Maths animations with voiceover
+ai-engineering-from-scratch	Learn AI engineering, step by step
+claude-code-setup	Recommends setup for your project
+playwright-mcp	Gives AI a web browser
+ponytail	Write only the code you need
+elephant-goldfish-model	Plan and review software design
+blender-mcp	AI controls Blender 3D
+unslop-ui	Fix generic AI-looking screens
+higgsfield-skills	AI images and videos (paid)
