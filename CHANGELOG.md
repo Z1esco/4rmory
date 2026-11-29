@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Re-sorted 15 entries** into better categories (e.g. analytics tools to Product, Humanizer to Editing,
+  agent frameworks to Automation, Karpathy Guidelines to Engineering). Browsing hides empty categories.
 - **Added 7:** Ponytail, Claude Code Setup (Anthropic), Elephant Goldfish Model (Google), Playwright MCP
   (Microsoft), Blender MCP, Unslop and Higgsfield Skills. Unslop and Higgsfield were rated high risk;
   reviewed by hand (false alarms) and added with a note.

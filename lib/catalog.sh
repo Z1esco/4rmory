@@ -9,9 +9,9 @@ ar_cat_label() {
     essentials) echo "Start here: must-have agent skills" ;;
     design) echo "UI/UX, web design and anti-slop" ;;
     engineering) echo "Code understanding and software engineering" ;;
-    copywriting) echo "Copywriting, marketing and brand voice" ;;
+    copywriting) echo "Copywriting and marketing" ;;
     social) echo "Captions and social media" ;;
-    youtube) echo "YouTube and creator workflows" ;;
+    youtube) echo "Video editing, YouTube and creator workflows" ;;
     motion) echo "Motion design, animation and game visuals" ;;
     image) echo "Image generation and visual AI" ;;
     audio) echo "Audio, voice and speech-to-text" ;;
@@ -22,7 +22,7 @@ ar_cat_label() {
     automation) echo "Automation, agents and MCP" ;;
     docs) echo "Documents, reports and knowledge bases" ;;
     data) echo "Data, analytics and machine learning" ;;
-    product) echo "Product, SaaS and growth" ;;
+    product) echo "Product, analytics and growth" ;;
     collections) echo "Big lists to discover more" ;;
     *) echo "$1" ;;
   esac
@@ -142,7 +142,7 @@ ar_add() {
   [ -n "$name" ] || name="$(ar_ask "Name")"
   [ -n "$name" ] || { ar_info "Cancelled."; return 1; }
   [ -n "$url" ] || url="$(ar_ask "Repository URL (https://github.com/owner/repo)")"
-  [ -n "$cat" ] || cat="$(ar_pick_category)" || ar_die "Cancelled."
+  [ -n "$cat" ] || cat="$(AR_ALL_CATS=1 ar_pick_category)" || ar_die "Cancelled."
   [ -n "$kind" ] || kind="$(ar_pick_kind)" || ar_die "Cancelled."
   [ -n "$desc" ] || desc="$(ar_ask "One plain sentence: what does it help with?")"
   name="$(ar_clean_field "$name")"; desc="$(ar_clean_field "$desc")"; url="${url%/}"; url="${url%.git}"
@@ -205,7 +205,7 @@ ar_edit() {
   esac
   if [ -z "$value" ]; then
     case "$field" in
-      category) value="$(ar_pick_category)" || ar_die "Cancelled." ;;
+      category) value="$(AR_ALL_CATS=1 ar_pick_category)" || ar_die "Cancelled." ;;
       kind) value="$(ar_pick_kind)" || ar_die "Cancelled." ;;
       *) value="$(ar_ask "New $field" "$(printf '%s' "$row" | cut -f$col)")" ;;
     esac
@@ -247,7 +247,13 @@ ar_export_md() {
 # Pickers that show capitalised labels but return the lowercase key.
 ar_pick_category() {
   local items=() c sel
-  for c in $AR_CATEGORIES; do items+=("$(ar_cap "$c") $C_GREY$(ar_cat_count "$c")$C_RESET"); done
+  # Browsing hides empty categories; adding an entry (AR_ALL_CATS=1) offers every one.
+  local count
+  for c in $AR_CATEGORIES; do
+    count="$(ar_cat_count "$c")"
+    [ "$count" -eq 0 ] && [ -z "${AR_ALL_CATS:-}" ] && continue
+    items+=("$(ar_cap "$c") $C_GREY$count$C_RESET")
+  done
   sel="$(ar_choose "Category" "${items[@]}")" || return 1
   printf '%s' "${sel%% *}" | tr A-Z a-z
 }

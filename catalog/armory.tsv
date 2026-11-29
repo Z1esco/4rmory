@@ -19,16 +19,16 @@ prefect	automation	tool	Prefect	Runs and monitors automated data jobs written in
 trigger-dev	automation	tool	Trigger.dev	Runs long or scheduled background jobs and AI agents reliably for your app. For developers.	https://github.com/triggerdotdev/trigger.dev
 claude-creator-skills	copywriting	skill	Claude Creator Skills	8 skills for content creators: write scripts, research your audience, repurpose content and read your analytics.	https://github.com/AskAboutAI/claude-creator-skills
 corey-haines-marketing-skills	copywriting	skill	Corey Haines Marketing Skills	A large set of marketing skills for your AI: copywriting, editing, landing-page improvement, email, SEO, ads and growth.	https://github.com/coreyhaines31/marketingskills
-dub	copywriting	tool	Dub	Create short branded links and see how many people click them, and from where.	https://github.com/dubinc/dub
-firecrawl	copywriting	tool	Firecrawl	Turns websites into clean text your AI can read, for research and competitor checks.	https://github.com/firecrawl/firecrawl
-formbricks	copywriting	tool	Formbricks	Make surveys and collect feedback from your customers. A free, open alternative to Qualtrics.	https://github.com/formbricks/formbricks
-llamaindex	copywriting	tool	LlamaIndex	A developer toolkit that lets AI read, search and answer questions about your documents.	https://github.com/run-llama/llama_index
+dub	product	tool	Dub	Create short branded links and see how many people click them, and from where.	https://github.com/dubinc/dub
+firecrawl	research	tool	Firecrawl	Turns websites into clean text your AI can read, for research and competitor checks.	https://github.com/firecrawl/firecrawl
+formbricks	product	tool	Formbricks	Make surveys and collect feedback from your customers. A free, open alternative to Qualtrics.	https://github.com/formbricks/formbricks
+llamaindex	docs	tool	LlamaIndex	A developer toolkit that lets AI read, search and answer questions about your documents.	https://github.com/run-llama/llama_index
 marketing-skills-collection	copywriting	skill	Marketing Skills Collection	Marketing and growth skills for your AI: copywriting, editing, content plans and repurposing.	https://github.com/robertbstillwell/marketing-skills
 nimblechapps-marketing-skills	copywriting	skill	Nimblechapps Marketing Skills	15 checked marketing skills: social posts, content, copywriting, video, PR, SEO and cold outreach.	https://github.com/nimblechapps/marketing-skills
-plausible	copywriting	tool	Plausible	Simple, privacy-friendly website visitor stats without cookies. An alternative to Google Analytics.	https://github.com/plausible/analytics
-posthog	copywriting	tool	PostHog	See how people use your app or website: analytics, session recordings, feature switches and experiments.	https://github.com/PostHog/posthog
-social-media-skills	copywriting	skill	Social Media Skills	106 social media skills for your AI: strategy, writing posts, video, design, growing an account and reading your stats.	https://github.com/social-media-skills/skills
-umami	copywriting	tool	Umami	Simple, privacy-friendly website and product analytics with no cookies. Run it yourself or in the cloud.	https://github.com/umami-software/umami
+plausible	product	tool	Plausible	Simple, privacy-friendly website visitor stats without cookies. An alternative to Google Analytics.	https://github.com/plausible/analytics
+posthog	product	tool	PostHog	See how people use your app or website: analytics, session recordings, feature switches and experiments.	https://github.com/PostHog/posthog
+social-media-skills	social	skill	Social Media Skills	106 social media skills for your AI: strategy, writing posts, video, design, growing an account and reading your stats.	https://github.com/social-media-skills/skills
+umami	product	tool	Umami	Simple, privacy-friendly website and product analytics with no cookies. Run it yourself or in the cloud.	https://github.com/umami-software/umami
 llama-cpp	data	tool	llama.cpp	Runs AI language models on your own computer, even without a powerful graphics card. For technical users.	https://github.com/ggml-org/llama.cpp
 ollama	data	tool	Ollama	The easiest way to download and chat with AI models on your own computer, privately and for free.	https://github.com/ollama/ollama
 open-webui	data	tool	Open WebUI	A friendly ChatGPT-style chat window for AI models running on your computer or online.	https://github.com/open-webui/open-webui
@@ -44,7 +44,7 @@ figma-plugin-samples	design	tool	Figma Plugin Samples	Example Figma plugins that
 google-fonts	design	collection	Google Fonts	Every free font on Google Fonts, ready to download and use in your designs.	https://github.com/google/fonts
 gsap	design	tool	GSAP	A popular tool for smooth website animations: moving text, scroll effects and transitions. For developers.	https://github.com/greensock/GSAP
 impeccable	design	skill	Impeccable	Gives your AI a designer's eye: it reviews and polishes typography, spacing, layout and colour, and catches generic AI-looking designs.	https://github.com/pbakaus/impeccable
-karpathy-guidelines	design	skill	Karpathy Guidelines	A short instruction file that makes AI coding assistants more careful, based on Andrej Karpathy's advice on common AI coding mistakes.	https://github.com/multica-ai/andrej-karpathy-skills
+karpathy-guidelines	engineering	skill	Karpathy Guidelines	A short instruction file that makes AI coding assistants more careful, based on Andrej Karpathy's advice on common AI coding mistakes.	https://github.com/multica-ai/andrej-karpathy-skills
 lottie-web	design	tool	Lottie Web	Plays animations made in After Effects on websites and apps, smoothly and at small file sizes.	https://github.com/airbnb/lottie-web
 lucide	design	tool	Lucide	Over 2,000 clean, matching icons, free to use in your apps, sites and designs.	https://github.com/lucide-icons/lucide
 magic-ui	design	tool	Magic UI	Ready-made animated buttons, backgrounds and effects you can copy into a website. For developers.	https://github.com/magicuidesign/magicui
@@ -57,7 +57,7 @@ style-dictionary	design	tool	Style Dictionary	Keeps a brand's colours, fonts and
 taste-skill	design	skill	Taste Skill	Gives your AI better visual taste: art direction, reference images and a browser check, instead of generic AI-looking pages.	https://github.com/leonxlnx/taste-skill
 tokens-studio	design	tool	Tokens Studio	Manage a design system's colours, fonts and spacing in Figma and keep them in sync with the code.	https://github.com/tokens-studio
 ui-ux-pro-max	design	skill	UI UX Pro Max	Design expertise for your AI so the apps and websites it builds look professional and are easy to use.	https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
-unslop-writing-skills-collections	design	collection	Unslop Writing Skills / collections	A list of writing skills that remove the stiff, formulaic feel from AI text while keeping the meaning.	https://github.com/qufei1993/awesome-skills
+unslop-writing-skills-collections	editing	collection	Unslop Writing Skills / collections	A list of writing skills that remove the stiff, formulaic feel from AI text while keeping the meaning.	https://github.com/qufei1993/awesome-skills
 docusaurus	docs	tool	Docusaurus	Build a clean documentation or help website from simple text files. Made by Meta.	https://github.com/facebook/docusaurus
 markitdown	docs	tool	MarkItDown	Microsoft's tool that converts PDFs, Word, Excel, PowerPoint and more into plain text your AI can read.	https://github.com/microsoft/markitdown
 mkdocs-material	docs	tool	MkDocs Material	Turns simple text files into a good-looking, searchable documentation website.	https://github.com/squidfunk/mkdocs-material
@@ -98,7 +98,7 @@ composio-awesome-claude-skills	essentials	collection	Composio Awesome Claude Ski
 everything-claude-code	essentials	skill	Everything Claude Code	A huge collection of instructions, commands and workflows for Claude Code. Pick the parts you need rather than installing it all.	https://github.com/affaan-m/everything-claude-code
 github-spec-kit	essentials	skill	GitHub Spec Kit	GitHub's kit for planning software properly: write down what you want first, then let the AI build it step by step.	https://github.com/github/spec-kit
 graphify	essentials	tool	Graphify	Turns a codebase and its documents into a searchable map your AI can use to answer questions about the project.	https://github.com/graphify-labs/graphify
-humanizer	essentials	skill	Humanizer	Rewrites text so it sounds less like AI and more like a real person. Always read the result yourself.	https://github.com/blader/humanizer
+humanizer	editing	skill	Humanizer	Rewrites text so it sounds less like AI and more like a real person. Always read the result yourself.	https://github.com/blader/humanizer
 llmlingua	essentials	tool	LLMLingua	Microsoft's tool for shrinking long prompts so AI responds faster and costs less, without losing the key information. For developers.	https://github.com/microsoft/LLMLingua
 matt-pocock-skills	essentials	skill	Matt Pocock Skills	Practical skills from a well-known developer, including ones that question your plan until it is clear before any work starts.	https://github.com/mattpocock/skills
 planning-with-files	essentials	skill	Planning with Files	Keeps your AI's plan and progress in files, so long tasks survive restarts and the AI does not lose track.	https://github.com/OthmanAdi/planning-with-files
@@ -110,7 +110,7 @@ story-skills	fiction	skill	Story Skills	24 skills for writing a whole story with
 controlnet	image	tool	ControlNet	Lets you guide AI image generation with a sketch, pose or outline, so the picture follows the shape you want.	https://github.com/lllyasviel/ControlNet
 diffusers	image	tool	Diffusers	Hugging Face's toolkit for running image, video and audio generation models. For developers.	https://github.com/huggingface/diffusers
 fooocus	image	tool	Fooocus	A simple app for making AI images: just type what you want and it handles the settings.	https://github.com/lllyasviel/Fooocus
-hugging-face-transformers	image	tool	Hugging Face Transformers	The most widely used library for running and training AI models for text, images and audio. For developers.	https://github.com/huggingface/transformers
+hugging-face-transformers	data	tool	Hugging Face Transformers	The most widely used library for running and training AI models for text, images and audio. For developers.	https://github.com/huggingface/transformers
 invokeai	image	tool	InvokeAI	A creative studio app for making and editing AI images, aimed at artists and professionals.	https://github.com/invoke-ai/InvokeAI
 opencv	image	tool	OpenCV	The classic toolkit for computer vision: detect faces, track objects and process images and video. For developers.	https://github.com/opencv/opencv
 real-esrgan	image	tool	Real-ESRGAN	Makes blurry or small images and videos sharper and larger.	https://github.com/xinntao/Real-ESRGAN
@@ -136,10 +136,10 @@ cal-com	product	tool	Cal.com	Let people book meetings with you through a shareab
 agent-reach	research	skill	Agent-Reach	Lets your AI read and search X, Reddit, YouTube, GitHub and more, without paying for each site's API.	https://github.com/Panniantong/Agent-Reach
 autoresearch	research	tool	Autoresearch	Lets an AI run small machine-learning experiments by itself on one graphics card. For researchers.	https://github.com/karpathy/autoresearch
 bbot	research	tool	BBOT	A security tool that automatically maps everything about a domain that is visible from the internet. Only use it on targets you are allowed to test.	https://github.com/blacklanternsecurity/bbot
-langchain	research	tool	LangChain	A popular developer toolkit for building apps and agents on top of AI models.	https://github.com/langchain-ai/langchain
-letta	research	tool	Letta	Builds AI agents with long-term memory that remember and learn across conversations. For developers.	https://github.com/letta-ai/letta
+langchain	automation	tool	LangChain	A popular developer toolkit for building apps and agents on top of AI models.	https://github.com/langchain-ai/langchain
+letta	automation	tool	Letta	Builds AI agents with long-term memory that remember and learn across conversations. For developers.	https://github.com/letta-ai/letta
 maigret	research	tool	Maigret	Finds which websites a username is registered on, to build a profile of a person. Use responsibly and lawfully.	https://github.com/soxoj/maigret
-mem0	research	tool	Mem0	Adds long-term memory to AI apps so they remember users and past conversations. For developers.	https://github.com/mem0ai/mem0
+mem0	automation	tool	Mem0	Adds long-term memory to AI apps so they remember users and past conversations. For developers.	https://github.com/mem0ai/mem0
 osint-framework	research	tool	OSINT Framework	A clickable directory of free tools for open-source investigations (finding public information).	https://github.com/lockfale/OSINT-Framework
 owasp-amass	research	tool	OWASP Amass	A security tool that discovers a company's websites, servers and other internet-facing assets. Only use it on targets you are allowed to test.	https://github.com/owasp-amass/amass
 sherlock	research	tool	Sherlock	Searches hundreds of social networks for accounts using a given username. Use responsibly and lawfully.	https://github.com/sherlock-project/sherlock

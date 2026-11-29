@@ -14,7 +14,6 @@
 | [Everything Claude Code](https://github.com/affaan-m/everything-claude-code) | skill | A huge collection of instructions, commands and workflows for Claude Code. Pick the parts you need rather than installing it all. |
 | [GitHub Spec Kit](https://github.com/github/spec-kit) | skill | GitHub's kit for planning software properly: write down what you want first, then let the AI build it step by step. |
 | [Graphify](https://github.com/graphify-labs/graphify) | tool | Turns a codebase and its documents into a searchable map your AI can use to answer questions about the project. |
-| [Humanizer](https://github.com/blader/humanizer) | skill | Rewrites text so it sounds less like AI and more like a real person. Always read the result yourself. |
 | [LLMLingua](https://github.com/microsoft/LLMLingua) | tool | Microsoft's tool for shrinking long prompts so AI responds faster and costs less, without losing the key information. For developers. |
 | [Matt Pocock Skills](https://github.com/mattpocock/skills) | skill | Practical skills from a well-known developer, including ones that question your plan until it is clear before any work starts. |
 | [Planning with Files](https://github.com/OthmanAdi/planning-with-files) | skill | Keeps your AI's plan and progress in files, so long tasks survive restarts and the AI does not lose track. |
@@ -36,7 +35,6 @@
 | [Google Fonts](https://github.com/google/fonts) | collection | Every free font on Google Fonts, ready to download and use in your designs. |
 | [GSAP](https://github.com/greensock/GSAP) | tool | A popular tool for smooth website animations: moving text, scroll effects and transitions. For developers. |
 | [Impeccable](https://github.com/pbakaus/impeccable) | skill | Gives your AI a designer's eye: it reviews and polishes typography, spacing, layout and colour, and catches generic AI-looking designs. |
-| [Karpathy Guidelines](https://github.com/multica-ai/andrej-karpathy-skills) | skill | A short instruction file that makes AI coding assistants more careful, based on Andrej Karpathy's advice on common AI coding mistakes. |
 | [Lottie Web](https://github.com/airbnb/lottie-web) | tool | Plays animations made in After Effects on websites and apps, smoothly and at small file sizes. |
 | [Lucide](https://github.com/lucide-icons/lucide) | tool | Over 2,000 clean, matching icons, free to use in your apps, sites and designs. |
 | [Magic UI](https://github.com/magicuidesign/magicui) | tool | Ready-made animated buttons, backgrounds and effects you can copy into a website. For developers. |
@@ -49,13 +47,13 @@
 | [Taste Skill](https://github.com/leonxlnx/taste-skill) | skill | Gives your AI better visual taste: art direction, reference images and a browser check, instead of generic AI-looking pages. |
 | [Tokens Studio](https://github.com/tokens-studio) | tool | Manage a design system's colours, fonts and spacing in Figma and keep them in sync with the code. |
 | [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | skill | Design expertise for your AI so the apps and websites it builds look professional and are easy to use. |
-| [Unslop Writing Skills / collections](https://github.com/qufei1993/awesome-skills) | collection | A list of writing skills that remove the stiff, formulaic feel from AI text while keeping the meaning. |
 | [Unslop](https://github.com/heydamir/unslop) | skill | Turns generic, AI-looking app screens into a properly designed interface: finds the purple gradients, glows and emoji clutter, then fixes them. Licence: CC BY 4.0 (free, credit the author). Safety check: rated high risk, but our review found the alarms were false (it runs FFmpeg to make a before-and-after video), so installing needs --force. |
 
 ## Code understanding and software engineering
 
 | Name | Kind | What it helps with |
 |---|---|---|
+| [Karpathy Guidelines](https://github.com/multica-ai/andrej-karpathy-skills) | skill | A short instruction file that makes AI coding assistants more careful, based on Andrej Karpathy's advice on common AI coding mistakes. |
 | [Appwrite](https://github.com/appwrite/appwrite) | tool | A ready-made back end for apps: user logins, databases, file storage and more, so you don't build them yourself. For developers. |
 | [Biome](https://github.com/biomejs/biome) | tool | Automatically checks and tidies JavaScript and TypeScript code so it stays clean and consistent. For developers. |
 | [CodeGraph Rules for Agents](https://github.com/codegraph-ai/codegraph-rules-for-agents) | tool | Instruction files that teach AI coding assistants how to use CodeGraph to understand a codebase. |
@@ -86,32 +84,25 @@
 | [Kiri](https://github.com/libracoder/kiri) | tool | A small, fast replacement for Docker Desktop on Mac, Windows and Linux, for running software in containers. |
 | [Elephant Goldfish Model](https://github.com/google/elephant-goldfish-model) | skill | Google's plugin where one AI plans your software design with full context and a fresh AI reviews it with no context, to catch gaps. Safety check: flagged for review. |
 
-## Copywriting, marketing and brand voice
+## Copywriting and marketing
 
 | Name | Kind | What it helps with |
 |---|---|---|
 | [Claude Creator Skills](https://github.com/AskAboutAI/claude-creator-skills) | skill | 8 skills for content creators: write scripts, research your audience, repurpose content and read your analytics. |
 | [Corey Haines Marketing Skills](https://github.com/coreyhaines31/marketingskills) | skill | A large set of marketing skills for your AI: copywriting, editing, landing-page improvement, email, SEO, ads and growth. |
-| [Dub](https://github.com/dubinc/dub) | tool | Create short branded links and see how many people click them, and from where. |
-| [Firecrawl](https://github.com/firecrawl/firecrawl) | tool | Turns websites into clean text your AI can read, for research and competitor checks. |
-| [Formbricks](https://github.com/formbricks/formbricks) | tool | Make surveys and collect feedback from your customers. A free, open alternative to Qualtrics. |
-| [LlamaIndex](https://github.com/run-llama/llama_index) | tool | A developer toolkit that lets AI read, search and answer questions about your documents. |
 | [Marketing Skills Collection](https://github.com/robertbstillwell/marketing-skills) | skill | Marketing and growth skills for your AI: copywriting, editing, content plans and repurposing. |
 | [Nimblechapps Marketing Skills](https://github.com/nimblechapps/marketing-skills) | skill | 15 checked marketing skills: social posts, content, copywriting, video, PR, SEO and cold outreach. |
-| [Plausible](https://github.com/plausible/analytics) | tool | Simple, privacy-friendly website visitor stats without cookies. An alternative to Google Analytics. |
-| [PostHog](https://github.com/PostHog/posthog) | tool | See how people use your app or website: analytics, session recordings, feature switches and experiments. |
-| [Social Media Skills](https://github.com/social-media-skills/skills) | skill | 106 social media skills for your AI: strategy, writing posts, video, design, growing an account and reading your stats. |
-| [Umami](https://github.com/umami-software/umami) | tool | Simple, privacy-friendly website and product analytics with no cookies. Run it yourself or in the cloud. |
 
 ## Captions and social media
 
 | Name | Kind | What it helps with |
 |---|---|---|
+| [Social Media Skills](https://github.com/social-media-skills/skills) | skill | 106 social media skills for your AI: strategy, writing posts, video, design, growing an account and reading your stats. |
 | [Awesome Social Media Skills](https://github.com/UnderleveledBuilder/awesome-social-media-skills) | collection | A curated list of social media skills for your AI: Xiaohongshu, Douyin, X, YouTube, TikTok and LinkedIn topics, writing, images and posting. |
 | [Marketing Skill by Marcos Modly](https://github.com/marcosmodly/marketing-skill) | skill | 14 marketing skills: competitor research, content calendars, SEO briefs, ad copy, cold outreach, short videos and posting that waits for your approval. |
 | [Marketing Skills by Scayver](https://github.com/scayver/marketing-skills) | skill | Skills that help your AI market software: social posts, video, copy, repurposing, YouTube competitor research and more natural writing. |
 
-## YouTube and creator workflows
+## Video editing, YouTube and creator workflows
 
 | Name | Kind | What it helps with |
 |---|---|---|
@@ -178,7 +169,6 @@
 | [ControlNet](https://github.com/lllyasviel/ControlNet) | tool | Lets you guide AI image generation with a sketch, pose or outline, so the picture follows the shape you want. |
 | [Diffusers](https://github.com/huggingface/diffusers) | tool | Hugging Face's toolkit for running image, video and audio generation models. For developers. |
 | [Fooocus](https://github.com/lllyasviel/Fooocus) | tool | A simple app for making AI images: just type what you want and it handles the settings. |
-| [Hugging Face Transformers](https://github.com/huggingface/transformers) | tool | The most widely used library for running and training AI models for text, images and audio. For developers. |
 | [InvokeAI](https://github.com/invoke-ai/InvokeAI) | tool | A creative studio app for making and editing AI images, aimed at artists and professionals. |
 | [OpenCV](https://github.com/opencv/opencv) | tool | The classic toolkit for computer vision: detect faces, track objects and process images and video. For developers. |
 | [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) | tool | Makes blurry or small images and videos sharper and larger. |
@@ -208,17 +198,22 @@
 | [Long Novel Workflow](https://github.com/zilintea/long-novel-workflow) | tool | Helps your AI write long serial novels chapter by chapter without forgetting characters, plot threads or earlier hints. |
 | [Story Skills](https://github.com/danjdewhurst/story-skills) | skill | 24 skills for writing a whole story with your AI: story bible, characters, world, plot, scenes, continuity checks, revision and publishing. |
 
+## Humanizer, editing and natural writing
+
+| Name | Kind | What it helps with |
+|---|---|---|
+| [Unslop Writing Skills / collections](https://github.com/qufei1993/awesome-skills) | collection | A list of writing skills that remove the stiff, formulaic feel from AI text while keeping the meaning. |
+| [Humanizer](https://github.com/blader/humanizer) | skill | Rewrites text so it sounds less like AI and more like a real person. Always read the result yourself. |
+
 ## Research, OSINT and knowledge work
 
 | Name | Kind | What it helps with |
 |---|---|---|
+| [Firecrawl](https://github.com/firecrawl/firecrawl) | tool | Turns websites into clean text your AI can read, for research and competitor checks. |
 | [Agent-Reach](https://github.com/Panniantong/Agent-Reach) | skill | Lets your AI read and search X, Reddit, YouTube, GitHub and more, without paying for each site's API. |
 | [Autoresearch](https://github.com/karpathy/autoresearch) | tool | Lets an AI run small machine-learning experiments by itself on one graphics card. For researchers. |
 | [BBOT](https://github.com/blacklanternsecurity/bbot) | tool | A security tool that automatically maps everything about a domain that is visible from the internet. Only use it on targets you are allowed to test. |
-| [LangChain](https://github.com/langchain-ai/langchain) | tool | A popular developer toolkit for building apps and agents on top of AI models. |
-| [Letta](https://github.com/letta-ai/letta) | tool | Builds AI agents with long-term memory that remember and learn across conversations. For developers. |
 | [Maigret](https://github.com/soxoj/maigret) | tool | Finds which websites a username is registered on, to build a profile of a person. Use responsibly and lawfully. |
-| [Mem0](https://github.com/mem0ai/mem0) | tool | Adds long-term memory to AI apps so they remember users and past conversations. For developers. |
 | [OSINT Framework](https://github.com/lockfale/OSINT-Framework) | tool | A clickable directory of free tools for open-source investigations (finding public information). |
 | [OWASP Amass](https://github.com/owasp-amass/amass) | tool | A security tool that discovers a company's websites, servers and other internet-facing assets. Only use it on targets you are allowed to test. |
 | [Sherlock](https://github.com/sherlock-project/sherlock) | tool | Searches hundreds of social networks for accounts using a given username. Use responsibly and lawfully. |
@@ -271,6 +266,9 @@
 | [Pipedream](https://github.com/PipedreamHQ/pipedream) | tool | Connect apps and services quickly with ready-made building blocks, and run automations in the cloud. |
 | [Prefect](https://github.com/PrefectHQ/prefect) | tool | Runs and monitors automated data jobs written in Python, and retries them when something fails. For developers. |
 | [Trigger.dev](https://github.com/triggerdotdev/trigger.dev) | tool | Runs long or scheduled background jobs and AI agents reliably for your app. For developers. |
+| [LangChain](https://github.com/langchain-ai/langchain) | tool | A popular developer toolkit for building apps and agents on top of AI models. |
+| [Letta](https://github.com/letta-ai/letta) | tool | Builds AI agents with long-term memory that remember and learn across conversations. For developers. |
+| [Mem0](https://github.com/mem0ai/mem0) | tool | Adds long-term memory to AI apps so they remember users and past conversations. For developers. |
 | [Paperclip](https://github.com/paperclipai/paperclip) | tool | A self-hosted app for running a team of AI agents at work: give them goals, track their tasks and watch what they cost. Safety check: flagged for review, but the flags were its normal behaviour. |
 | [Playwright MCP](https://github.com/microsoft/playwright-mcp) | mcp | Microsoft's official tool that gives your AI a web browser: it clicks through your site, fills in forms and finds what breaks. Safety check: flagged for review. |
 
@@ -278,6 +276,7 @@
 
 | Name | Kind | What it helps with |
 |---|---|---|
+| [LlamaIndex](https://github.com/run-llama/llama_index) | tool | A developer toolkit that lets AI read, search and answer questions about your documents. |
 | [Docusaurus](https://github.com/facebook/docusaurus) | tool | Build a clean documentation or help website from simple text files. Made by Meta. |
 | [MarkItDown](https://github.com/microsoft/markitdown) | tool | Microsoft's tool that converts PDFs, Word, Excel, PowerPoint and more into plain text your AI can read. |
 | [MkDocs Material](https://github.com/squidfunk/mkdocs-material) | tool | Turns simple text files into a good-looking, searchable documentation website. |
@@ -298,11 +297,17 @@
 | [Polars](https://github.com/pola-rs/polars) | tool | A very fast tool for working with large tables of data in Python. For developers. |
 | [PyTorch](https://github.com/pytorch/pytorch) | tool | The main toolkit researchers and developers use to build and train AI models. |
 | [scikit-learn](https://github.com/scikit-learn/scikit-learn) | tool | Ready-made machine-learning methods in Python for predictions, grouping and classification. For developers. |
+| [Hugging Face Transformers](https://github.com/huggingface/transformers) | tool | The most widely used library for running and training AI models for text, images and audio. For developers. |
 | [AI Engineering From Scratch](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/skills) | skill | 18 tutor skills for a free AI-engineering course: a placement quiz, a personal study plan, lesson-by-lesson teaching with quizzes, and guided tracks on MCP and agent skills, plus interview practice and Claude certification revision. Safety check: flagged for review; it opens lesson pages in your browser from your own computer. |
 
-## Product, SaaS and growth
+## Product, analytics and growth
 
 | Name | Kind | What it helps with |
 |---|---|---|
+| [Dub](https://github.com/dubinc/dub) | tool | Create short branded links and see how many people click them, and from where. |
+| [Formbricks](https://github.com/formbricks/formbricks) | tool | Make surveys and collect feedback from your customers. A free, open alternative to Qualtrics. |
+| [Plausible](https://github.com/plausible/analytics) | tool | Simple, privacy-friendly website visitor stats without cookies. An alternative to Google Analytics. |
+| [PostHog](https://github.com/PostHog/posthog) | tool | See how people use your app or website: analytics, session recordings, feature switches and experiments. |
+| [Umami](https://github.com/umami-software/umami) | tool | Simple, privacy-friendly website and product analytics with no cookies. Run it yourself or in the cloud. |
 | [Builder.io](https://github.com/BuilderIO) | tool | A visual editor for building and editing website pages by dragging and dropping, which developers connect to their site. |
 | [Cal.com](https://github.com/calcom/cal.com) | tool | Let people book meetings with you through a shareable link. A free, open alternative to Calendly. |
