@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Added 7:** Ponytail, Claude Code Setup (Anthropic), Elephant Goldfish Model (Google), Playwright MCP
+  (Microsoft), Blender MCP, Unslop and Higgsfield Skills. Unslop and Higgsfield were rated high risk;
+  reviewed by hand (false alarms) and added with a note.
 - **Added** [AI Engineering From Scratch](https://github.com/rohitg00/ai-engineering-from-scratch) to Data:
   18 tutor skills for a free AI-engineering course (scan: needs review).
 - **Plain-language descriptions:** all 217 entries now say what they do for you in everyday words,
